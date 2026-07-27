@@ -26,3 +26,46 @@ pub fn run() {
         }
     }
 }
+
+////////////////////////////////////
+// use std::error::Error;
+// // 어떤 종류의 에러든 반환할 수 있는 함수
+// fn parse_and_read(text: &str) -> Result<f64, Box<dyn Error>> {
+//     // ParseFloatError 발생 가능
+//     let num: f64 = text.parse()?; 
+    
+//     // io::Error 발생 가능
+//     let _file = std::fs::read_to_string("config.txt")?; 
+//     Ok(num)
+// }
+// pub fn run() {
+//     // 호출하는 곳이 바로 C++의 catch 블록 역할을 합니다!
+//     match parse_and_read("123.45") {
+//         Ok(val) => println!("성공: {}", val),
+//         Err(e) => {
+//             // 어떤 에러가 발생했든 여기서 다 잡힙니다.
+//             println!("🚨 일반 에러 발생(catch): {}", e);
+//         }
+//     }
+// }
+
+// [실행해보면 컴파일 에러남 -> ? 연산자는 에러를 리턴 함수에서만 쓸 수 있음]
+// 에러가 발생할 가능성이 있는 함수는 반환 타입이 반드시 Result여야 합니다.
+////////////////////////////////////
+//use std::panic;
+// pub fn run_panic_catch() {
+//     println!("=== Panic(강제 종료) catch 하기 ===");
+//     // C++의 try 블록과 유사 (패닉이 발생할 수 있는 람다 함수 실행)
+//     let result = panic::catch_unwind(|| {
+//         println!("위험한 코드 실행 중...");
+//         let v = vec![1, 2, 3];
+//         let _val = v[99]; // 🚨 인덱스 오버플로우 Panic 발생!
+//     });
+//     // C++의 catch (...) 블록
+//     match result {
+//         Ok(_) => println!("✅ 아무 문제 없이 끝났습니다."),
+//         Err(_) => {
+//             println!("🚨 프로그램 강제 종료(Panic)를 억제하고 성공적으로 잡았습니다!");
+//         }
+//     }
+// }

@@ -76,8 +76,8 @@ fn main() {
     // pointer::run();
 
     //15. Arc와 Mutex 실행
-    // println!("=== 15장: Arc와 Mutex (멀티스레드 데이터 공유) ===");
-    // shared_pointers::run();
+    println!("=== 15장: Arc와 Mutex (멀티스레드 데이터 공유) ===");
+    shared_pointers::run();
 
     // println!("=== 16장: 비동기(Async)와 Tokio ===\n");
     // async_tasks::run();
@@ -85,6 +85,6 @@ fn main() {
     // println!("=== 16-2장: 비동기 순차 실행 (의존성 있는 작업) ===\n");
     // async_sequential::run();
 
-    println!("=== 17장: 복수 비동기 작업 후 후속 처리 ===\n");
-    async_join_flow::run();
+    //println!("=== 17장: 복수 비동기 작업 후 후속 처리 ===\n");
+    //async_join_flow::run();
 }
